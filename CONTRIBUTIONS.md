@@ -8,7 +8,7 @@ write "Individual work" in the table below.
 | Name | Student ID | GitHub username |
 |---|---|---|
 | Mariam Ali Jnahi | 202307601 | MariamJanahi |
-| <!-- full name --> | <!-- ID --> | <!-- @username --> |
+| Aisha Nabeel Mohamed | 202310007 | aishanabeel07 |
 
 ## Contributions
 
@@ -18,4 +18,4 @@ report sections). The shares must sum to 100%.
 | Member | Main contributions | Approx. share |
 |---|---|---|
 | MariamJanahi |  A1 spec loader, A2 regex parser, A part of automata.py | <!-- % --> |
-| <!-- name --> | <!-- e.g. A3 determinization, A4 scanner, examples, report §theory --> | <!-- % --> |
+| aishanabeel07 | A3 and A4 automata.py | <!-- % --> |
