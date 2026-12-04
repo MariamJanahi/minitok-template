@@ -1,4 +1,4 @@
- r"""Part A1 — Token specification loader and validator.
+r"""Part A1 — Token specification loader and validator.
 
  A token specification is a JSON object:
 
@@ -33,6 +33,7 @@ and discarded by the scanner instead of being emitted.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -245,6 +246,12 @@ def load_spec(source):
 
     # Parse JSON
     try:
+        content = re.sub(
+             r'\\(["\\/bfnrt]|u[0-9a-fA-F]{4})|\\',
+             lambda m: m.group(0) if m.group(1) else "\\\\",
+            content,
+            )
+
         data = json.loads(content)
     except json.JSONDecodeError as exc:
         raise SpecError("Malformed JSON: {}".format(exc)) from exc
