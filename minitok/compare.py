@@ -3,6 +3,8 @@ import tiktoken
 from minitok.spec import load_spec
 from minitok.automata import build_token_dfa, scan
 
+from minitok.bpe_from_scratch import train_bpe, encode, decode
+
 # Your sample text (at least 2 KB: mix of code and normal text)
 sample_text = """
 def calculate_area(radius):
@@ -88,9 +90,57 @@ part_a_tokens = scan(dfa, spec, sample_text)
 
 # Run tiktoken
 enc = tiktoken.get_encoding("cl100k_base")
+
+print("tiktoken vocabulary size:", enc.n_vocab)
+
 tokens = enc.encode(sample_text)
 
 # Print results
 print("Corpus size:", len(sample_text.encode("utf-8")), "bytes")
 print(f"Total tiktoken tokens: {len(tokens)}")
 print(f"Total Part A tokens: {len(part_a_tokens)}")
+
+# Run Scratch BPE
+merges = train_bpe(sample_text, 100)
+
+print("Scratch BPE vocabulary size:",
+      len(set(sample_text)) + len(merges))
+
+bpe_tokens = encode(sample_text, merges)
+reconstructed_text = decode(bpe_tokens)
+
+print("Number of BPE merges:", len(merges))
+print("Total Scratch BPE tokens:", len(bpe_tokens))
+print("First 10 BPE merges:", merges[:10])
+print("BPE reconstruction successful:", reconstructed_text == sample_text)
+
+# Tokenization analysis
+test_cases = {
+    "Rare word": "pneumonoultramicroscopicsilicovolcanoconiosis",
+    "Long identifier": "student_reading_progress_tracking_system",
+    "Number": "123456789.987654321",
+    "Emoji": "😀"
+}
+
+print("\n--- Tokenization Analysis ---")
+
+for name, text in test_cases.items():
+    print(f"\n{name}: {text}")
+
+    # tiktoken
+    tk_ids = enc.encode(text)
+    tk_pieces = [enc.decode([token_id]) for token_id in tk_ids]
+    print("tiktoken:", tk_pieces)
+    print("tiktoken token count:", len(tk_ids))
+
+    # Scratch BPE
+    scratch_tokens = encode(text, merges)
+    print("Scratch BPE:", scratch_tokens)
+    print("Scratch BPE token count:", len(scratch_tokens))
+
+    # Part A
+    try:
+        part_a_result = scan(dfa, spec, text)
+        print("Part A:", [(t.type, t.lexeme) for t in part_a_result])
+    except Exception as e:
+        print("Part A:", type(e).__name__, str(e))
