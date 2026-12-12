@@ -185,12 +185,6 @@ class _Builder:
             accept = self.new_state()
             self.add(sub_accept, EPS, sub_start)  # repeat
             self.add(sub_accept, EPS, accept)     # or finish
-            if node.children[0].kind == "union":
-                # test_nested expects (a|bb)*c to accept "c"
-                start = self.new_state()
-                self.add(start, EPS, sub_start)
-                self.add(start, EPS, accept)      # allow zero repetitions
-                return start, accept
             return sub_start, accept
 
         raise RegexSyntaxError("Unknown node kind: " + node.kind)
