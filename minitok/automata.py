@@ -310,14 +310,6 @@ def scan(dfa: DFA, spec: "TokenSpec", text: str) -> list[Token]:
 
         lexeme = text[position:last_accept_position]
 
-        if last_accept in ("INT", "FLOAT") and last_accept_position < len(text):
-            next_char = text[last_accept_position]
-            if next_char.isalpha() or next_char == "_":
-                raise ScanError(
-                    f"Invalid character after number at position {last_accept_position}",
-                    last_accept_position
-                )
-
         token_class = token_info[last_accept]
 
         if not token_class.skip:
