@@ -130,4 +130,4 @@ Partial bonus is not awarded; the gate is all-or-nothing.
 
 
 ## Tool Used
-**Ai Assistance:** We used Ai sours for debugging the error messages appeared while coding and the testing. Also in the project report to improve wording and clarity.
+**Ai Assistance:** We used Ai source for debugging the error messages appeared while coding and the testing. Also in the project report to improve wording and clarity. we also used it for helping us in some implementations 
