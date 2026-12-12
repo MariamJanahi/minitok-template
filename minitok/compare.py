@@ -95,6 +95,8 @@ print("tiktoken vocabulary size:", enc.n_vocab)
 
 tokens = enc.encode(sample_text)
 
+print("Tiktoken reconstruction successful:", enc.decode(tokens) == sample_text)
+
 # Print results
 print("Corpus size:", len(sample_text.encode("utf-8")), "bytes")
 print(f"Total tiktoken tokens: {len(tokens)}")
