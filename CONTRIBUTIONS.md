@@ -17,5 +17,5 @@ report sections). The shares must sum to 100%.
 
 | Member | Main contributions | Approx. share |
 |---|---|---|
-| MariamJanahi |  A1 spec loader, A2 regex parser, A part of automata.py and compare.py | <!-- % --> |
+| MariamJanahi |  A1 spec loader, A2 regex parser,( A small part of automata.py, compare.py) and bpe_from_scratch.py | <!-- % --> |
 | aishanabeel07 | A3 and A4 automata.py, compare.py, Report | <!-- % --> |
