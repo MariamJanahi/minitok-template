@@ -127,3 +127,7 @@ Partial bonus is not awarded; the gate is all-or-nothing.
    run at least once (even if red).
 2. **Final submission:** the last push before the deadline announced on
    Blackboard is graded.
+
+
+## Tool Used
+**Ai Assistance:** We used Ai source for debugging the error messages appeared while coding and the testing. Also in the project report to improve wording and clarity. we also used it for helping us in some implementations 
